@@ -375,9 +375,24 @@ footer { align-items: center; }
 
 
 /* Category menu and square project tiles */
-.gallery-categories{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(.4rem,1.5vw,.9rem);margin:1.5rem 0 2.5rem}
-.gallery-category{min-height:clamp(5.5rem,12vw,9rem);padding:.65rem;border:2px solid var(--ink);background:transparent;color:var(--ink);font-size:clamp(1rem,2.4vw,1.65rem);text-align:center;text-transform:uppercase;cursor:pointer;transition:transform .15s steps(3),box-shadow .15s steps(3)}
-.gallery-category:hover,.gallery-category:focus-visible{background:var(--ink);color:#0b0b0b;box-shadow:5px 5px 0 #1d1dff;transform:translate(-2px,-2px)}
+.gallery-categories{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(.65rem,1.8vw,1.15rem);margin:clamp(1.25rem,3vw,2.4rem) 0 2.5rem}
+.gallery-categories::before{content:"CHOOSE YOUR NEXT CHANNEL  /  04 COLLECTIONS";grid-column:1/-1;color:var(--muted);font-size:clamp(1rem,1.7vw,1.25rem);letter-spacing:.14em}
+.gallery-category{--category-accent:#ffe600;position:relative;isolation:isolate;overflow:hidden;display:flex;flex-direction:column;align-items:flex-start;justify-content:space-between;gap:.5rem;width:100%;min-height:clamp(8.5rem,17vw,12rem);padding:clamp(.85rem,2vw,1.45rem);border:2px solid var(--ink);background:repeating-linear-gradient(0deg,#0b0b0b 0 5px,#101010 5px 6px);color:var(--ink);text-align:left;text-transform:uppercase;cursor:pointer;box-shadow:3px 3px 0 rgba(29,29,255,.55);transition:transform .15s steps(3),box-shadow .15s steps(3),background .15s steps(3),border-color .15s steps(3)}
+.gallery-category::before{content:"";position:absolute;z-index:-1;inset:0 auto 0 0;width:.3rem;background:var(--category-accent);transition:width .15s steps(3)}
+.gallery-category::after{content:attr(data-number);position:absolute;z-index:-1;right:.35rem;top:-.7rem;color:var(--category-accent);opacity:.08;font-size:clamp(5rem,11vw,8.5rem);line-height:1}
+.gallery-category:nth-child(2){--category-accent:#59e1ff}
+.gallery-category:nth-child(3){--category-accent:#ff66d9}
+.gallery-category:nth-child(4){--category-accent:#7dff75}
+.gallery-category .category-number{color:var(--category-accent);font-size:1.15rem;line-height:1;letter-spacing:.14em}
+.gallery-category .category-name{max-width:10ch;font-size:clamp(1.65rem,3.8vw,2.9rem);line-height:.9;text-shadow:2px 2px 0 #1d1dff}
+.gallery-category .category-enter{display:flex;align-items:center;justify-content:space-between;width:100%;color:var(--muted);font-size:clamp(1rem,1.6vw,1.2rem);line-height:1;letter-spacing:.12em}
+.gallery-category .category-arrow{color:var(--category-accent);font-size:1.7rem}
+.gallery-category:hover,.gallery-category:focus-visible{background:var(--category-accent);color:#0b0b0b;box-shadow:7px 7px 0 #1d1dff;transform:translate(-3px,-3px)}
+.gallery-category:hover::before,.gallery-category:focus-visible::before{width:.55rem}
+.gallery-category:hover .category-number,.gallery-category:focus-visible .category-number,.gallery-category:hover .category-enter,.gallery-category:focus-visible .category-enter,.gallery-category:hover .category-arrow,.gallery-category:focus-visible .category-arrow{color:#0b0b0b}
+.gallery-category[hidden]{display:none}
+@media(max-width:760px){.gallery-categories{gap:.6rem}.gallery-category{min-height:clamp(8rem,34vw,10rem);padding:.75rem}.gallery-category .category-name{font-size:clamp(1.35rem,6.5vw,1.85rem)}.gallery-category .category-enter{font-size:.95rem}}
+@media(prefers-reduced-motion:reduce){.gallery-category:hover,.gallery-category:focus-visible{transform:none}}
 .gallery-categories[hidden],.gallery-category-view[hidden]{display:none}
 .gallery-category-header{display:flex;align-items:center;justify-content:space-between;gap:1rem;margin:1.5rem 0}
 .gallery-category-header h3{margin:0;text-transform:uppercase}
@@ -423,10 +438,10 @@ footer { align-items: center; }
     <section class="view" id="v-gallery" aria-labelledby="gh" hidden>
       <div class="pagehead"><a class="btn back" href="#home">← Back</a><h2 id="gh">Gallery</h2><p>Choose a category to explore.</p></div>
       <div class="gallery-categories" id="gallery-categories" role="group" aria-label="Choose a gallery category">
-        <button class="gallery-category" type="button" data-category="live-concerts">Live concerts</button>
-        <button class="gallery-category" type="button" data-category="music-videos">Music Videos</button>
-        <button class="gallery-category" type="button" data-category="stills">Stills</button>
-        <button class="gallery-category" type="button" data-category="advertising">Advertising</button>
+        <button class="gallery-category" type="button" data-category="live-concerts" data-number="01" aria-label="Live concerts"><span class="category-number" aria-hidden="true">01</span><span class="category-name">Live concerts</span><span class="category-enter" aria-hidden="true">Enter archive <span class="category-arrow">↗</span></span></button>
+        <button class="gallery-category" type="button" data-category="music-videos" data-number="02" aria-label="Music Videos"><span class="category-number" aria-hidden="true">02</span><span class="category-name">Music Videos</span><span class="category-enter" aria-hidden="true">Enter archive <span class="category-arrow">↗</span></span></button>
+        <button class="gallery-category" type="button" data-category="stills" data-number="03" aria-label="Stills"><span class="category-number" aria-hidden="true">03</span><span class="category-name">Stills</span><span class="category-enter" aria-hidden="true">Enter archive <span class="category-arrow">↗</span></span></button>
+        <button class="gallery-category" type="button" data-category="advertising" data-number="04" aria-label="Advertising"><span class="category-number" aria-hidden="true">04</span><span class="category-name">Advertising</span><span class="category-enter" aria-hidden="true">Enter archive <span class="category-arrow">↗</span></span></button>
       </div>
       <section class="gallery-category-view" id="gallery-category-view" aria-live="polite" hidden>
         <div class="gallery-category-header">
