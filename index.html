@@ -635,7 +635,7 @@ lb.addEventListener('keydown',event=>{if(event.key==="ArrowLeft")showStill(idx-1
   form.addEventListener('submit',async e=>{
     e.preventDefault();
     const n=$('cn').value.trim(),m=$('ce').value.trim(),g=$('cm').value.trim(),topic=$('cs').value;
-    if(!n||!/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(m)||!g){
+    if(!n||!m||!g){
       status.textContent='Please add your name, a valid email and a message.';
       return;
     }
@@ -657,7 +657,7 @@ lb.addEventListener('keydown',event=>{if(event.key==="ArrowLeft")showStill(idx-1
       submit.disabled=false;
     }
   });
-})();;
+})();
 function route(h){
   if(typeof h!=="string")h=location.hash.slice(1);
   const v=(h==="gallery"||h==="about"||h==="contact")?h:"home";
