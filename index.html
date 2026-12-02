@@ -476,12 +476,11 @@ footer { align-items: center; }
         <label for="ce">Your email</label>
         <input id="ce" name="email" type="email" autocomplete="email" required>
         <label for="cs">What is it about?</label>
-        <select id="cs"><option>Live concert video</option><option>Film project</option><option>Other</option></select>
+        <select id="cs" name="topic" required><option value="Live concerts">Live concerts</option><option value="Film">Film</option><option value="Music video">Music video</option><option value="Advertising">Advertising</option></select>
         <label for="cm">Message</label>
         <textarea id="cm" name="message" rows="6" required></textarea>
         <button class="btn solid" type="submit">Send message</button>
         <p id="cstat" role="status" aria-live="polite"></p>
-        <button class="btn" type="button" id="ccopy" hidden>Copy message</button>
       </form>
       <p class="alt">Or write directly to <a href="mailto:Sebastianfernandezr18@hotmail.com">Sebastianfernandezr18@hotmail.com</a></p>
     </section>
@@ -632,23 +631,33 @@ lb.addEventListener('keydown',event=>{if(event.key==="ArrowLeft")showStill(idx-1
 (function(){const hi=document.querySelector('.hero>img');if(!hi)return;['a','b'].forEach(c=>{const n=hi.cloneNode();n.className='gl '+c;n.alt='';n.setAttribute('aria-hidden','true');hi.after(n)})})();
 (function(){
   const $=id=>document.getElementById(id),to='Sebastianfernandezr18@hotmail.com';
-  let body='';
-  $('cf').addEventListener('submit',e=>{
+  const form=$('cf'),status=$('cstat'),submit=form.querySelector('button[type="submit"]');
+  form.addEventListener('submit',async e=>{
     e.preventDefault();
-    const n=$('cn').value.trim(),m=$('ce').value.trim(),g=$('cm').value.trim(),s=$('cs').value;
-    if(!n||!/^\S+@\S+\.\S+$/.test(m)||!g){$('cstat').textContent='Please add your name, a valid email and a message.';return}
-    body='Name: '+n+'\nEmail: '+m+'\n\n'+g;
-    const a=document.createElement('a');
-    a.href='mailto:'+to+'?subject='+encodeURIComponent('Website: '+s+' – '+n)+'&body='+encodeURIComponent(body);
-    a.target='_top';document.body.appendChild(a);a.click();a.remove();
-    $('cstat').textContent='Your email app should open with the message ready to send. If nothing opens, copy the message and send it to '+to+'.';
-    $('ccopy').hidden=false;
+    const n=$('cn').value.trim(),m=$('ce').value.trim(),g=$('cm').value.trim(),topic=$('cs').value;
+    if(!n||!/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(m)||!g){
+      status.textContent='Please add your name, a valid email and a message.';
+      return;
+    }
+    submit.disabled=true;
+    status.textContent='Sending your message…';
+    try{
+      const response=await fetch('https://formsubmit.co/ajax/'+encodeURIComponent(to),{
+        method:'POST',
+        headers:{'Content-Type':'application/json','Accept':'application/json'},
+        body:JSON.stringify({name:n,email:m,topic,subject:'Website: '+topic+' – '+n,message:g})
+      });
+      const result=await response.json();
+      if(!response.ok||!result.success) throw new Error(result.message||'Submission failed');
+      form.reset();
+      status.textContent='Thanks—your message has been sent.';
+    }catch(error){
+      status.textContent='Your message could not be sent right now. Please try again later or email '+to+'.';
+    }finally{
+      submit.disabled=false;
+    }
   });
-  $('ccopy').addEventListener('click',async()=>{
-    try{await navigator.clipboard.writeText(body);$('cstat').textContent='Message copied. Paste it into an email to '+to+'.'}
-    catch(x){$('cstat').textContent='Could not copy automatically. Please select the message text and send it to '+to+'.'}
-  });
-})();
+})();;
 function route(h){
   if(typeof h!=="string")h=location.hash.slice(1);
   const v=(h==="gallery"||h==="about"||h==="contact")?h:"home";
