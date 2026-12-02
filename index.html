@@ -387,7 +387,7 @@ footer { align-items: center; }
 .pac-tile:hover rect,.pac-tile:focus-visible rect{stroke:#ffe600;fill:#14143a}
 .pac-tile.flash rect{animation:pacflash .12s steps(2) 3}
 .pac-tile .num{fill:#ffe600;font:15px "VT323",monospace}
-.pac-tile .lbl{fill:#fff;font:17px "VT323",monospace;letter-spacing:.06em}
+.pac-tile .lbl{fill:#fff;font:22px "VT323",monospace;letter-spacing:.04em;paint-order:stroke;stroke:#1d1dff;stroke-width:1.2px;filter:drop-shadow(0 0 2px #1d1dff)}
 .pac-dot{fill:#ffb8ae}
 #pac-man{fill:#ffe600;transition:opacity .25s}
 #pac-man.gone{opacity:0}
@@ -401,14 +401,15 @@ footer { align-items: center; }
 @media(prefers-reduced-motion:reduce){.gallery-category-view,.pac-menu{transition:none}.gallery-category-view.in .project-tile{animation:none}}
 .pac-tile:hover .lbl,.pac-tile:focus-visible .lbl{fill:#ffe600}
 @media(prefers-reduced-motion:no-preference){
-  .pac-tile .lbl{animation:pacbob 2.4s steps(2) infinite alternate}
+  .pac-tile .lbl{animation:pacbob 1.8s steps(2) infinite alternate}
   .pac-tile[data-category="music-videos"] .lbl{animation-delay:-.6s}
   .pac-tile[data-category="stills"] .lbl{animation-delay:-1.2s}
   .pac-tile[data-category="advertising"] .lbl{animation-delay:-1.8s}
   .pac-tile:hover .lbl,.pac-tile:focus-visible .lbl{animation-duration:.5s}
   .gallery-category-view.in .gallery-category-header h3{animation:titlein .7s ease .4s both}
 }
-@keyframes pacbob{from{transform:translateY(0)}to{transform:translateY(-1.5px)}}
+@keyframes pacbob{0%,100%{opacity:1;transform:translateY(0);filter:drop-shadow(0 0 2px #1d1dff)}45%{opacity:.78;transform:translateY(-2px);filter:drop-shadow(0 0 5px #ffe600)}55%{opacity:1;filter:drop-shadow(0 0 3px #ffe600)}}
+@media(max-width:600px){.pac-tile .lbl{font-size:30px;letter-spacing:0;stroke-width:1.7px}.pac-tile rect{stroke-width:4}}
 @keyframes titlein{from{opacity:0;transform:translateX(-14px);letter-spacing:.25em}to{opacity:1;transform:none;letter-spacing:normal}}
 .pac-menu[hidden],.gallery-category-view[hidden]{display:none}
 .gallery-category-header{display:flex;align-items:center;justify-content:space-between;gap:1rem;margin:1.5rem 0}
@@ -674,7 +675,7 @@ async function hideCategory(){
   categoryView.style.opacity='0';
   await wait(750);
   categoryView.hidden=true;categoryView.style.clipPath='';categoryView.style.opacity='';
-  for(const k in pacDots)if(k!==currentArm)respawnDots(k);
+  for(const k in pacDots)respawnDots(k);
   categoryMenu.classList.add('fade');categoryMenu.hidden=false;
   void categoryMenu.offsetWidth;
   categoryMenu.classList.remove('fade');
