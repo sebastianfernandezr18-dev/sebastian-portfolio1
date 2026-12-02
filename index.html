@@ -511,10 +511,10 @@ const projectItems=[
 let idx=0;
 function escapeHTML(value){return String(value).replace(/[&<>"']/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]))}
 projectGrid.innerHTML=projectItems.map((p,i)=>{
-  const title=escapeHTML(p.t),kind=p.kind==="video"?"Film":"Still";
+  const title=escapeHTML(p.t),kind=p.kind==="video"?"Film":"Still",badge=p.kind==="still"?'<span class="project-badge">Still</span>':"";
   const image=p.kind==="video"?p.poster:p.src;
   return `<button class="project-tile" type="button" data-project-index="${i}" data-kind="${p.kind}" data-category="${p.category}" aria-label="Open ${kind}: ${title}" aria-haspopup="dialog">
-    <span class="project-thumb"><img src="${image}" alt="" loading="lazy"><span class="project-badge">${kind}</span></span>
+    <span class="project-thumb"><img src="${image}" alt="" loading="lazy">${badge}</span>
     <span class="project-title">${title}</span>
   </button>`;
 }).join('');
