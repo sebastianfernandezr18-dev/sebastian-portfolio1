@@ -401,14 +401,14 @@ footer { align-items: center; }
 @media(prefers-reduced-motion:reduce){.gallery-category-view,.pac-menu{transition:none}.gallery-category-view.in .project-tile{animation:none}}
 .pac-tile:hover .lbl,.pac-tile:focus-visible .lbl{fill:#ffe600}
 @media(prefers-reduced-motion:no-preference){
-  .pac-tile .lbl{animation:pacbob 1.8s steps(2) infinite alternate}
+  .pac-tile .lbl{animation:pacglow 3.2s ease-in-out infinite alternate}
   .pac-tile[data-category="music-videos"] .lbl{animation-delay:-.6s}
   .pac-tile[data-category="stills"] .lbl{animation-delay:-1.2s}
   .pac-tile[data-category="advertising"] .lbl{animation-delay:-1.8s}
   .pac-tile:hover .lbl,.pac-tile:focus-visible .lbl{animation-duration:.5s}
   .gallery-category-view.in .gallery-category-header h3{animation:titlein .7s ease .4s both}
 }
-@keyframes pacbob{0%,100%{opacity:1;transform:translateY(0);filter:drop-shadow(0 0 2px #1d1dff)}45%{opacity:.78;transform:translateY(-2px);filter:drop-shadow(0 0 5px #ffe600)}55%{opacity:1;filter:drop-shadow(0 0 3px #ffe600)}}
+@keyframes pacglow{from{filter:drop-shadow(0 0 1px #1d1dff)}to{filter:drop-shadow(0 0 2.5px #1d1dff)}}
 @media(max-width:600px){.pac-tile .lbl{font-size:30px;letter-spacing:0;stroke-width:1.7px}.pac-tile rect{stroke-width:4}}
 @keyframes titlein{from{opacity:0;transform:translateX(-14px);letter-spacing:.25em}to{opacity:1;transform:none;letter-spacing:normal}}
 .pac-menu[hidden],.gallery-category-view[hidden]{display:none}
@@ -454,7 +454,7 @@ footer { align-items: center; }
     </section>
 
     <section class="view" id="v-gallery" aria-labelledby="gh" hidden>
-      <div class="pagehead"><a class="btn back" href="#home">← Back</a><h2 id="gh">Gallery</h2><p>Choose a category to explore.</p></div>
+      <div class="pagehead"><a class="btn back" href="#home">← Home</a><h2 id="gh">Gallery</h2><p>Choose a category to explore.</p></div>
       <div class="pac-menu" id="gallery-categories" role="group" aria-label="Choose a gallery category">
         <div class="pac-hud"><span>SCORE <b id="pac-score">000</b></span><span class="pac-hint">CLICK A CATEGORY</span></div>
         <svg id="pac-maze" viewBox="0 0 400 300"></svg>
@@ -602,9 +602,33 @@ function drawPac(t){
   pacMan.setAttribute('transform',`translate(${pos.x} ${pos.y}) rotate(${ang*180/Math.PI})`);
 }
 drawPac(300);
+let pacAudio=null,pacChompStep=0;
+function unlockPacAudio(){
+  try{
+    const AudioContextConstructor=window.AudioContext||window.webkitAudioContext;
+    if(!pacAudio&&AudioContextConstructor)pacAudio=new AudioContextConstructor();
+    if(pacAudio&&pacAudio.state==='suspended')pacAudio.resume().catch(()=>{});
+  }catch{}
+}
+function playPacChomp(big=false){
+  if(!pacAudio||pacAudio.state!=='running')return;
+  const now=pacAudio.currentTime;
+  const pair=big?[520,390]:[680,510];
+  const side=pacChompStep++%2,startFrequency=pair[side],endFrequency=pair[1-side];
+  const oscillator=pacAudio.createOscillator(),gain=pacAudio.createGain();
+  oscillator.type='square';
+  oscillator.frequency.setValueAtTime(startFrequency,now);
+  oscillator.frequency.exponentialRampToValueAtTime(endFrequency,now+.032);
+  gain.gain.setValueAtTime(.0001,now);
+  const volume=big ? .035 : .024;
+  gain.gain.exponentialRampToValueAtTime(volume,now+.004);
+  gain.gain.exponentialRampToValueAtTime(.0001,now+.065);
+  oscillator.connect(gain);gain.connect(pacAudio.destination);
+  oscillator.start(now);oscillator.stop(now+.07);
+}
 function eatDots(){
   for(const k in pacDots)for(const d of pacDots[k])if(d.on&&Math.hypot(d.x-pos.x,d.y-pos.y)<8){
-    d.on=false;d.el.style.display='none';score+=d.big?50:10;pacScore.textContent=String(score).padStart(3,'0');
+    d.on=false;d.el.style.display='none';playPacChomp(d.big);score+=d.big?50:10;pacScore.textContent=String(score).padStart(3,'0');
   }
 }
 function runPath(points){
@@ -637,7 +661,7 @@ function fillCategory(category){
   categoryEmpty.hidden=visibleCount!==0;
 }
 async function showCategory(category){
-  if(busy)return;busy=true;
+  if(busy)return;busy=true;unlockPacAudio();
   const a=ARMS[category],tile=maze.querySelector(`[data-category="${category}"]`);
   respawnDots(category);
   const pts=[];
