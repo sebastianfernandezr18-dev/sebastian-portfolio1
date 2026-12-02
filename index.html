@@ -426,6 +426,7 @@ footer { align-items: center; }
         <button class="gallery-category" type="button" data-category="live-concerts">Live concerts</button>
         <button class="gallery-category" type="button" data-category="music-videos">Music Videos</button>
         <button class="gallery-category" type="button" data-category="stills">Stills</button>
+        <button class="gallery-category" type="button" data-category="advertising">Advertising</button>
       </div>
       <section class="gallery-category-view" id="gallery-category-view" aria-live="polite" hidden>
         <div class="gallery-category-header">
@@ -519,10 +520,10 @@ const projectItems=[
 let idx=0;
 function escapeHTML(value){return String(value).replace(/[&<>"']/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]))}
 projectGrid.innerHTML=projectItems.map((p,i)=>{
-  const title=escapeHTML(p.t),kind=p.kind==="video"?"Film":"Still",badge=p.kind==="still"?'<span class="project-badge">Still</span>':"";
+  const title=escapeHTML(p.t),kind=p.kind==="video"?"Film":"Still";
   const image=p.kind==="video"?p.poster:p.src;
   return `<button class="project-tile" type="button" data-project-index="${i}" data-kind="${p.kind}" data-category="${p.category}" aria-label="Open ${kind}: ${title}" aria-haspopup="dialog">
-    <span class="project-thumb"><img src="${image}" alt="" loading="lazy">${badge}</span>
+    <span class="project-thumb"><img src="${image}" alt="" loading="lazy"></span>
     <span class="project-title">${title}</span>
   </button>`;
 }).join('');
@@ -530,7 +531,7 @@ const categoryMenu=document.getElementById('gallery-categories');
 const categoryView=document.getElementById('gallery-category-view');
 const categoryTitle=document.getElementById('gallery-category-title');
 const categoryEmpty=document.getElementById('gallery-category-empty');
-const categoryNames={"live-concerts":"Live concerts","music-videos":"Music Videos","stills":"Stills"};
+const categoryNames={"live-concerts":"Live concerts","music-videos":"Music Videos","stills":"Stills","advertising":"Advertising"};
 function showCategory(category){
   categoryTitle.textContent=categoryNames[category];
   categoryMenu.hidden=true;
@@ -541,6 +542,7 @@ function showCategory(category){
     tile.hidden=!visible;
     if(visible)visibleCount++;
   });
+  categoryEmpty.textContent=category==="advertising"?"Advertising projects coming soon.":"More work coming soon.";
   categoryEmpty.hidden=visibleCount!==0;
 }
 categoryMenu.querySelectorAll('.gallery-category').forEach(button=>button.addEventListener('click',()=>showCategory(button.dataset.category)));
