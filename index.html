@@ -374,26 +374,43 @@ footer { align-items: center; }
 }
 
 
-/* Category menu and square project tiles */
-.gallery-categories{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(.65rem,1.8vw,1.15rem);margin:clamp(1.25rem,3vw,2.4rem) 0 2.5rem}
-.gallery-categories::before{content:"CHOOSE YOUR NEXT CHANNEL  /  04 COLLECTIONS";grid-column:1/-1;color:var(--muted);font-size:clamp(1rem,1.7vw,1.25rem);letter-spacing:.14em}
-.gallery-category{--category-accent:#ffe600;position:relative;isolation:isolate;overflow:hidden;display:flex;flex-direction:column;align-items:flex-start;justify-content:space-between;gap:.5rem;width:100%;min-height:clamp(8.5rem,17vw,12rem);padding:clamp(.85rem,2vw,1.45rem);border:2px solid var(--ink);background:repeating-linear-gradient(0deg,#0b0b0b 0 5px,#101010 5px 6px);color:var(--ink);text-align:left;text-transform:uppercase;cursor:pointer;box-shadow:3px 3px 0 rgba(29,29,255,.55);transition:transform .15s steps(3),box-shadow .15s steps(3),background .15s steps(3),border-color .15s steps(3)}
-.gallery-category::before{content:"";position:absolute;z-index:-1;inset:0 auto 0 0;width:.3rem;background:var(--category-accent);transition:width .15s steps(3)}
-.gallery-category::after{content:attr(data-number);position:absolute;z-index:-1;right:.35rem;top:-.7rem;color:var(--category-accent);opacity:.08;font-size:clamp(5rem,11vw,8.5rem);line-height:1}
-.gallery-category:nth-child(2){--category-accent:#59e1ff}
-.gallery-category:nth-child(3){--category-accent:#ff66d9}
-.gallery-category:nth-child(4){--category-accent:#7dff75}
-.gallery-category .category-number{color:var(--category-accent);font-size:1.15rem;line-height:1;letter-spacing:.14em}
-.gallery-category .category-name{max-width:10ch;font-size:clamp(1.65rem,3.8vw,2.9rem);line-height:.9;text-shadow:2px 2px 0 #1d1dff}
-.gallery-category .category-enter{display:flex;align-items:center;justify-content:space-between;width:100%;color:var(--muted);font-size:clamp(1rem,1.6vw,1.2rem);line-height:1;letter-spacing:.12em}
-.gallery-category .category-arrow{color:var(--category-accent);font-size:1.7rem}
-.gallery-category:hover,.gallery-category:focus-visible{background:var(--category-accent);color:#0b0b0b;box-shadow:7px 7px 0 #1d1dff;transform:translate(-3px,-3px)}
-.gallery-category:hover::before,.gallery-category:focus-visible::before{width:.55rem}
-.gallery-category:hover .category-number,.gallery-category:focus-visible .category-number,.gallery-category:hover .category-enter,.gallery-category:focus-visible .category-enter,.gallery-category:hover .category-arrow,.gallery-category:focus-visible .category-arrow{color:#0b0b0b}
-.gallery-category[hidden]{display:none}
-@media(max-width:760px){.gallery-categories{gap:.6rem}.gallery-category{min-height:clamp(8rem,34vw,10rem);padding:.75rem}.gallery-category .category-name{font-size:clamp(1.35rem,6.5vw,1.85rem)}.gallery-category .category-enter{font-size:.95rem}}
-@media(prefers-reduced-motion:reduce){.gallery-category:hover,.gallery-category:focus-visible{transform:none}}
-.gallery-categories[hidden],.gallery-category-view[hidden]{display:none}
+/* Category menu: Pac-Man maze */
+.pac-menu{background:#000;color:#fff;border:2px solid var(--ink);box-shadow:3px 3px 0 rgba(29,29,255,.55);padding:clamp(.6rem,2vw,1.2rem);margin:clamp(1.25rem,3vw,2.4rem) 0 2.5rem;transition:opacity .4s ease}
+.pac-menu.fade{opacity:0}
+.pac-hud{display:flex;justify-content:space-between;font-family:"VT323",monospace;font-size:clamp(1.1rem,2vw,1.5rem);letter-spacing:.12em}
+.pac-hud b{color:#ffe600;font-weight:400}
+#pac-maze{display:block;width:100%;max-width:780px;height:auto;margin:0 auto;overflow:visible}
+.pac-wall{stroke:#2121ff;stroke-width:44;fill:none}
+.pac-floor{stroke:#000;stroke-width:36;fill:none}
+.pac-tile{cursor:pointer;outline:none}
+.pac-tile rect{fill:#000;stroke:#2121ff;stroke-width:3;transition:fill .2s,stroke .2s}
+.pac-tile:hover rect,.pac-tile:focus-visible rect{stroke:#ffe600;fill:#14143a}
+.pac-tile.flash rect{animation:pacflash .12s steps(2) 3}
+.pac-tile .num{fill:#ffe600;font:15px "VT323",monospace}
+.pac-tile .lbl{fill:#fff;font:17px "VT323",monospace;letter-spacing:.06em}
+.pac-dot{fill:#ffb8ae}
+#pac-man{fill:#ffe600;transition:opacity .25s}
+#pac-man.gone{opacity:0}
+@keyframes pacflash{50%{fill:#ffe600}}
+@keyframes pacblink{50%{opacity:0}}
+@media(prefers-reduced-motion:no-preference){.pac-hint,.pac-dot.big{animation:pacblink 1s steps(2) infinite}.pac-dot.big{animation-duration:.5s}}
+/* smooth entry into a category: iris opens from the chosen tile, project tiles fade in one by one */
+.gallery-category-view{transition:clip-path .85s cubic-bezier(.65,0,.35,1),opacity .5s ease}
+.gallery-category-view.in .project-tile:not([hidden]){animation:tilein .55s ease both;animation-delay:calc(var(--i,0)*70ms + .35s)}
+@keyframes tilein{from{opacity:0}to{opacity:1}}
+@media(prefers-reduced-motion:reduce){.gallery-category-view,.pac-menu{transition:none}.gallery-category-view.in .project-tile{animation:none}}
+.pac-tile:hover .lbl,.pac-tile:focus-visible .lbl{fill:#ffe600}
+@media(prefers-reduced-motion:no-preference){
+  .pac-tile .lbl{animation:pacbob 2.4s steps(2) infinite alternate}
+  .pac-tile[data-category="music-videos"] .lbl{animation-delay:-.6s}
+  .pac-tile[data-category="stills"] .lbl{animation-delay:-1.2s}
+  .pac-tile[data-category="advertising"] .lbl{animation-delay:-1.8s}
+  .pac-tile:hover .lbl,.pac-tile:focus-visible .lbl{animation-duration:.5s}
+  .gallery-category-view.in .gallery-category-header h3{animation:titlein .7s ease .4s both}
+}
+@keyframes pacbob{from{transform:translateY(0)}to{transform:translateY(-1.5px)}}
+@keyframes titlein{from{opacity:0;transform:translateX(-14px);letter-spacing:.25em}to{opacity:1;transform:none;letter-spacing:normal}}
+.pac-menu[hidden],.gallery-category-view[hidden]{display:none}
 .gallery-category-header{display:flex;align-items:center;justify-content:space-between;gap:1rem;margin:1.5rem 0}
 .gallery-category-header h3{margin:0;text-transform:uppercase}
 #gallery-category-empty{margin:1.5rem 0 2.5rem;color:var(--muted)}
@@ -437,11 +454,9 @@ footer { align-items: center; }
 
     <section class="view" id="v-gallery" aria-labelledby="gh" hidden>
       <div class="pagehead"><a class="btn back" href="#home">← Back</a><h2 id="gh">Gallery</h2><p>Choose a category to explore.</p></div>
-      <div class="gallery-categories" id="gallery-categories" role="group" aria-label="Choose a gallery category">
-        <button class="gallery-category" type="button" data-category="live-concerts" data-number="01" aria-label="Live concerts"><span class="category-number" aria-hidden="true">01</span><span class="category-name">Live concerts</span><span class="category-enter" aria-hidden="true">Enter archive <span class="category-arrow">↗</span></span></button>
-        <button class="gallery-category" type="button" data-category="music-videos" data-number="02" aria-label="Music Videos"><span class="category-number" aria-hidden="true">02</span><span class="category-name">Music Videos</span><span class="category-enter" aria-hidden="true">Enter archive <span class="category-arrow">↗</span></span></button>
-        <button class="gallery-category" type="button" data-category="stills" data-number="03" aria-label="Stills"><span class="category-number" aria-hidden="true">03</span><span class="category-name">Stills</span><span class="category-enter" aria-hidden="true">Enter archive <span class="category-arrow">↗</span></span></button>
-        <button class="gallery-category" type="button" data-category="advertising" data-number="04" aria-label="Advertising"><span class="category-number" aria-hidden="true">04</span><span class="category-name">Advertising</span><span class="category-enter" aria-hidden="true">Enter archive <span class="category-arrow">↗</span></span></button>
+      <div class="pac-menu" id="gallery-categories" role="group" aria-label="Choose a gallery category">
+        <div class="pac-hud"><span>SCORE <b id="pac-score">000</b></span><span class="pac-hint">CLICK A CATEGORY</span></div>
+        <svg id="pac-maze" viewBox="0 0 400 300"></svg>
       </div>
       <section class="gallery-category-view" id="gallery-category-view" aria-live="polite" hidden>
         <div class="gallery-category-header">
@@ -550,24 +565,127 @@ const categoryView=document.getElementById('gallery-category-view');
 const categoryTitle=document.getElementById('gallery-category-title');
 const categoryEmpty=document.getElementById('gallery-category-empty');
 const categoryNames={"live-concerts":"Live concerts","music-videos":"Music Videos","stills":"Stills","advertising":"Advertising"};
-function showCategory(category){
+const reduceMotion=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const wait=ms=>new Promise(r=>setTimeout(r,reduceMotion?0:ms));
+const HUB={x:200,y:150};
+const ARMS={
+  "live-concerts":{n:"01",cx:200,cy:30,tx:200,ty:56},
+  "music-videos":{n:"02",cx:334,cy:150,tx:272,ty:150},
+  "stills":{n:"03",cx:200,cy:270,tx:200,ty:244},
+  "advertising":{n:"04",cx:66,cy:150,tx:128,ty:150}
+};
+const maze=document.getElementById('pac-maze');
+const pacScore=document.getElementById('pac-score');
+let mazeSvg='<path class="pac-wall" d="M200 30V270M66 150H334"/><path class="pac-floor" d="M200 30V270M66 150H334"/><g id="pac-dots"></g>';
+Object.entries(ARMS).forEach(([k,a])=>{
+  mazeSvg+=`<g class="pac-tile" data-category="${k}" tabindex="0" role="button" aria-label="${categoryNames[k]}"><rect x="${a.cx-56}" y="${a.cy-22}" width="112" height="44"/><text class="lbl" x="${a.cx}" y="${a.cy+6}" text-anchor="middle" textLength="${Math.min(100,categoryNames[k].length*6.6)}" lengthAdjust="spacingAndGlyphs">${categoryNames[k].toUpperCase()}</text></g>`;
+});
+mazeSvg+='<g id="pac-man"><path id="pac-shape"/></g>';
+maze.innerHTML=mazeSvg;
+const dotsLayer=maze.querySelector('#pac-dots'),pacMan=maze.querySelector('#pac-man'),pacShape=maze.querySelector('#pac-shape');
+const pacDots={};
+Object.entries(ARMS).forEach(([k,a])=>{
+  const dx=Math.sign(a.tx-HUB.x),dy=Math.sign(a.ty-HUB.y),len=Math.hypot(a.tx-HUB.x,a.ty-HUB.y);
+  pacDots[k]=[];
+  for(let d=20;d<len-4;d+=18){
+    const big=d+18>=len-4,el=document.createElementNS('http://www.w3.org/2000/svg','circle'),x=HUB.x+dx*d,y=HUB.y+dy*d;
+    el.setAttribute('cx',x);el.setAttribute('cy',y);el.setAttribute('r',big?4.5:2);el.setAttribute('class','pac-dot'+(big?' big':''));
+    dotsLayer.appendChild(el);pacDots[k].push({el,x,y,on:true,big});
+  }
+});
+const respawnDots=k=>pacDots[k].forEach(d=>{d.on=true;d.el.style.display=''});
+const pos={x:HUB.x,y:HUB.y};let ang=0,score=0,busy=false,currentArm=null,origin={x:0,y:0};
+function drawPac(t){
+  const m=.08+.32*Math.abs(Math.sin(t/55)),R=11,x=R*Math.cos(m),y=R*Math.sin(m);
+  pacShape.setAttribute('d',`M0 0 L${x} ${-y} A${R} ${R} 0 1 0 ${x} ${y}Z`);
+  pacMan.setAttribute('transform',`translate(${pos.x} ${pos.y}) rotate(${ang*180/Math.PI})`);
+}
+drawPac(300);
+function eatDots(){
+  for(const k in pacDots)for(const d of pacDots[k])if(d.on&&Math.hypot(d.x-pos.x,d.y-pos.y)<8){
+    d.on=false;d.el.style.display='none';score+=d.big?50:10;pacScore.textContent=String(score).padStart(3,'0');
+  }
+}
+function runPath(points){
+  const speed=reduceMotion?900:130;
+  return new Promise(res=>{
+    let i=0,last=performance.now();
+    const step=now=>{
+      let move=speed*Math.min(.05,(now-last)/1000);last=now;
+      while(move>0&&i<points.length){
+        const [tx,ty]=points[i],dx=tx-pos.x,dy=ty-pos.y,d=Math.hypot(dx,dy);
+        if(d<1e-6){i++;continue}
+        ang=Math.atan2(dy,dx);
+        if(d<=move){pos.x=tx;pos.y=ty;move-=d;i++}else{pos.x+=dx/d*move;pos.y+=dy/d*move;move=0}
+      }
+      eatDots();drawPac(now);
+      i>=points.length?res():requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
+  });
+}
+function fillCategory(category){
   categoryTitle.textContent=categoryNames[category];
-  categoryMenu.hidden=true;
-  categoryView.hidden=false;
   let visibleCount=0;
   projectGrid.querySelectorAll('.project-tile').forEach(tile=>{
     const visible=tile.dataset.category===category;
     tile.hidden=!visible;
-    if(visible)visibleCount++;
+    if(visible){tile.style.setProperty('--i',visibleCount);visibleCount++}
   });
   categoryEmpty.textContent=category==="advertising"?"Advertising projects coming soon.":"More work coming soon.";
   categoryEmpty.hidden=visibleCount!==0;
 }
-categoryMenu.querySelectorAll('.gallery-category').forEach(button=>button.addEventListener('click',()=>showCategory(button.dataset.category)));
-document.getElementById('gallery-category-back').addEventListener('click',()=>{
-  categoryView.hidden=true;
-  categoryMenu.hidden=false;
+async function showCategory(category){
+  if(busy)return;busy=true;
+  const a=ARMS[category],tile=maze.querySelector(`[data-category="${category}"]`);
+  respawnDots(category);
+  const pts=[];
+  if(currentArm&&currentArm!==category)pts.push([HUB.x,HUB.y]);
+  if(currentArm!==category)pts.push([a.tx,a.ty]);
+  await runPath(pts);currentArm=category;
+  tile.classList.add('flash');pacMan.classList.add('gone');
+  await wait(450);tile.classList.remove('flash');
+  // remember where the tile is so the category opens from it
+  const tr=tile.getBoundingClientRect(),mr=categoryMenu.getBoundingClientRect();
+  origin={x:tr.left+tr.width/2-mr.left,y:tr.top+tr.height/2-mr.top};
+  categoryMenu.classList.add('fade');
+  await wait(400);
+  categoryMenu.hidden=true;
+  fillCategory(category);
+  categoryView.style.transition='none';
+  categoryView.style.opacity='0';
+  categoryView.style.clipPath=`circle(0px at ${origin.x}px ${origin.y}px)`;
+  categoryView.hidden=false;
+  void categoryView.offsetWidth;
+  categoryView.style.transition='';
+  categoryView.style.opacity='1';
+  categoryView.style.clipPath=`circle(${Math.hypot(innerWidth,innerHeight)*1.5}px at ${origin.x}px ${origin.y}px)`;
+  categoryView.classList.add('in');
+  await wait(900);
+  categoryView.style.clipPath='';categoryView.style.opacity='';
+  busy=false;
+}
+async function hideCategory(){
+  if(busy)return;busy=true;
+  categoryView.classList.remove('in');
+  categoryView.style.clipPath=`circle(${Math.hypot(innerWidth,innerHeight)*1.5}px at ${origin.x}px ${origin.y}px)`;
+  void categoryView.offsetWidth;
+  categoryView.style.clipPath=`circle(0px at ${origin.x}px ${origin.y}px)`;
+  categoryView.style.opacity='0';
+  await wait(750);
+  categoryView.hidden=true;categoryView.style.clipPath='';categoryView.style.opacity='';
+  for(const k in pacDots)if(k!==currentArm)respawnDots(k);
+  categoryMenu.classList.add('fade');categoryMenu.hidden=false;
+  void categoryMenu.offsetWidth;
+  categoryMenu.classList.remove('fade');
+  pacMan.classList.remove('gone');
+  busy=false;
+}
+maze.querySelectorAll('.pac-tile').forEach(t=>{
+  t.addEventListener('click',()=>showCategory(t.dataset.category));
+  t.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();showCategory(t.dataset.category)}});
 });
+document.getElementById('gallery-category-back').addEventListener('click',hideCategory);
 function showStill(i){idx=(i+works.length)%works.length;const w=works[idx],image=document.getElementById('big');image.src=w.src;image.alt=w.t;document.getElementById('lt').textContent=w.t;document.getElementById('lc').textContent=w.c}
 projectGrid.addEventListener('click',event=>{
   const tile=event.target.closest('.project-tile');
