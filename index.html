@@ -77,6 +77,7 @@ footer a{color:var(--muted)}
 dialog{border:0;padding:0;background:var(--film);color:#e6e4df;max-width:min(1100px,94vw);width:auto;max-height:94vh;overflow:auto}
 dialog::backdrop{background:rgba(5,5,5,.88)}
 dialog img{display:block;max-width:100%;max-height:74vh;margin:0 auto}
+dialog video{display:block;width:min(88vw,1000px);max-height:70vh;background:#000}
 dialog .meta{padding:.9rem 1.1rem;display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap}
 dialog h3{margin:0;font-family:"Instrument Serif",serif;font-weight:400;font-size:1.5rem}
 dialog p{margin:0;color:#a6a49e}
@@ -464,6 +465,14 @@ footer { align-items: center; }
   <div class="meta">
     <div><h3 id="lt"></h3><p id="lc"></p></div>
     <div class="ctl"><button id="prev">Previous</button><button id="next">Next</button><button id="close">Back to gallery</button></div>
+  </div>
+</dialog>
+
+<dialog id="project-viewer" aria-label="Film viewer">
+  <video id="project-video" controls playsinline></video>
+  <div class="meta">
+    <div><h3 id="project-title"></h3><p id="project-caption"></p></div>
+    <div class="ctl"><button type="button" id="project-close">Back to gallery</button></div>
   </div>
 </dialog>
 
