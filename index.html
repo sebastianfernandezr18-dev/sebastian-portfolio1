@@ -435,8 +435,8 @@ footer { align-items: center; }
 
 /* Events category */
 .pac-tile[data-category="events"] .lbl{animation-delay:-2.4s}
-.project-tile[data-kind="event"] .project-thumb img{object-position:50% 18%}
-.project-tile[data-kind="event"] .project-title,.project-tile[data-kind="event"] .project-thumb::after{display:none}
+.project-tile[data-poster] .project-thumb img{object-position:50% 18%}
+.project-tile[data-poster] .project-title,.project-tile[data-poster] .project-thumb::after{display:none}
 .event-viewer{width:min(1100px,calc(100vw - 1rem));padding:.6rem}
 .ev-layout{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:1.1rem;align-items:start}
 .ev-media,.ev-info{min-width:0}
@@ -584,7 +584,7 @@ const works=[
 ];
 const EV="images/events/end-of-the-summer-fest/",VV="videos/events/end-of-the-summer-fest/";
 const events=[
- {t:"End of the Summer Fest 2025",date:"6 Sep",place:"Berlin",when:"6 September 2025",cover:EV+"headliner.jpg",
+ {t:"End of the Summer Fest 2025",date:"6 Sep",place:"Berlin",when:"6 September 2025",cover:EV+"headliner.jpg",poster:true,
   n:"A backyard end-of-summer festival, self organized event in a residential garden in Berlin, on September 6th 2025. Live music from 1 pm to 10 pm, with Aperol Spritz and grilled food on sale. Entry was donation based.",
   artists:[{label:"Sam and Trevor",href:"https://www.instagram.com/sam.and.trevor/"},{label:"Lou Rose",href:"https://www.instagram.com/lourose.music/"},{label:"Verdelejos",href:"https://www.instagram.com/verdelejos/"},{label:"amomentunfolding",href:"https://www.instagram.com/amomentunfolding/"}],
   media:[
@@ -600,6 +600,30 @@ const events=[
    {type:"photo",src:EV+"photo-04.jpg",thumb:EV+"t-photo-04.jpg",alt:"Dancing during a live set"},
    {type:"photo",src:EV+"photo-05.jpg",thumb:EV+"t-photo-05.jpg",alt:"The sandbox stage and audience at dusk"},
    {type:"photo",src:EV+"photo-06.jpg",thumb:EV+"t-photo-06.jpg",alt:"A duo on stage with two acoustic guitars"}
+  ]},
+ {t:"Resurfaced",when:"22 August 2025",place:"Red Leather Lab, Berlin",cover:"images/events/resurfaced/headliner.jpg",coverPos:"50% 0%",poster:true,
+  n:"Collaborative exhibition at [[Red Leather Lab|https://www.instagram.com/redleatherlab/]] Berlin.\n\nResurfaced was the name given to Berlin based artists Aylin Kolkiran, Ben Schünemann, gunnar fromm, Lourose and Sebastian Fernandez Rotondaro to show their intimate works that until today have not had the chance to see that light; in the hope that, while giving exposure, they could take a step closer onto the core of what the human experience is about: connection.",
+  media:[
+   {type:"photo",src:"images/events/resurfaced/headliner.jpg",thumb:"images/events/resurfaced/t-headliner.jpg",alt:"Resurfaced poster"},
+   {type:"video",src:"videos/events/resurfaced/video-01.mp4",poster:"images/events/resurfaced/video-01-poster.jpg",thumb:"images/events/resurfaced/video-01-poster.jpg",alt:"Live performance at the opening"},
+   {type:"video",src:"videos/events/resurfaced/video-02.mp4",poster:"images/events/resurfaced/video-02-poster.jpg",thumb:"images/events/resurfaced/video-02-poster.jpg",alt:"Live guitar set in the exhibition space"},
+   {type:"photo",src:"images/events/resurfaced/photo-01.jpg",thumb:"images/events/resurfaced/t-photo-01.jpg",alt:"Hanging the prints on the wall"},
+   {type:"photo",src:"images/events/resurfaced/photo-02.jpg",thumb:"images/events/resurfaced/t-photo-02.jpg",alt:"The exhibition wall with visitors"},
+   {type:"photo",src:"images/events/resurfaced/photo-03.jpg",thumb:"images/events/resurfaced/t-photo-03.jpg",alt:"Guitar set during the opening"},
+   {type:"photo",src:"images/events/resurfaced/photo-04.jpg",thumb:"images/events/resurfaced/t-photo-04.jpg",alt:"The full wall of prints"},
+   {type:"photo",src:"images/events/resurfaced/photo-05.jpg",thumb:"images/events/resurfaced/t-photo-05.jpg",alt:"Audience listening to a live set"},
+   {type:"photo",src:"images/events/resurfaced/photo-06.jpg",thumb:"images/events/resurfaced/t-photo-06.jpg",alt:"Trumpet and electronics next to the black-and-white prints"}
+  ]},
+ {t:"Has Anyone Seen Big Dog?",when:"18 July",place:"Red Leather Artist Lab, Berlin",cover:"images/events/has-anyone-seen-big-dog/headliner.jpg",coverPos:"50% 0%",poster:true,
+  n:"A comic book art exhibition and stop motion video premiere!\n\nStop by for live music, art and a whimsy ol’ time.\n\nLocation: [[@redleatherlab|https://www.instagram.com/redleatherlab/]], 18th July\n\nArt by: [[@frejasande|https://www.instagram.com/frejasande/]] and nö\n\nMusic by: [[@jsccu|https://www.instagram.com/jsccu/]], [[@sam.and.trevor|https://www.instagram.com/sam.and.trevor/]], [[@klorka|https://www.instagram.com/klorka/]] and [[@milaaanne|https://www.instagram.com/milaaanne/]]",
+  media:[
+   {type:"photo",src:"images/events/has-anyone-seen-big-dog/headliner.jpg",thumb:"images/events/has-anyone-seen-big-dog/t-headliner.jpg",alt:"Has Anyone Seen Big Dog? poster"},
+   {type:"video",src:"videos/events/has-anyone-seen-big-dog/video-01.mp4",poster:"images/events/has-anyone-seen-big-dog/video-01-poster.jpg",thumb:"images/events/has-anyone-seen-big-dog/video-01-poster.jpg",alt:"Exhibition space during the opening"},
+   {type:"video",src:"videos/events/has-anyone-seen-big-dog/video-02.mp4",poster:"images/events/has-anyone-seen-big-dog/video-02-poster.jpg",thumb:"images/events/has-anyone-seen-big-dog/video-02-poster.jpg",alt:"Duo with two acoustic guitars"},
+   {type:"video",src:"videos/events/has-anyone-seen-big-dog/video-03.mp4",poster:"images/events/has-anyone-seen-big-dog/video-03-poster.jpg",thumb:"images/events/has-anyone-seen-big-dog/video-03-poster.jpg",alt:"Two voices and an acoustic guitar"},
+   {type:"video",src:"videos/events/has-anyone-seen-big-dog/video-04.mp4",poster:"images/events/has-anyone-seen-big-dog/video-04-poster.jpg",thumb:"images/events/has-anyone-seen-big-dog/video-04-poster.jpg",alt:"Keyboard set under purple light"},
+   {type:"photo",src:"images/events/has-anyone-seen-big-dog/photo-01.jpg",thumb:"images/events/has-anyone-seen-big-dog/t-photo-01.jpg",alt:"Live set in the exhibition space with the Big Dog drawings"},
+   {type:"photo",src:"images/events/has-anyone-seen-big-dog/photo-02.jpg",thumb:"images/events/has-anyone-seen-big-dog/t-photo-02.jpg",alt:"Keyboard set under purple light"}
   ]}
 ];
 const projectGrid=document.getElementById('project-grid');
@@ -618,8 +642,8 @@ function escapeHTML(value){return String(value).replace(/[&<>"']/g,ch=>({"&":"&a
 projectGrid.innerHTML=projectItems.map((p,i)=>{
   const title=escapeHTML(p.t),kind=p.kind==="video"?"Film":p.kind==="event"?"Event":"Still";
   const image=p.kind==="video"?p.poster:p.kind==="event"?p.cover:p.src;
-  return `<button class="project-tile" type="button" data-project-index="${i}" data-kind="${p.kind}" data-category="${p.category}" aria-label="Open ${kind}: ${title}" aria-haspopup="dialog">
-    <span class="project-thumb"><img src="${image}" alt="" loading="lazy"></span>
+  return `<button class="project-tile" type="button" data-project-index="${i}" data-kind="${p.kind}" data-category="${p.category}"${p.poster?' data-poster="1"':''} aria-label="Open ${kind}: ${title}" aria-haspopup="dialog">
+    <span class="project-thumb"><img src="${image}" alt="" loading="lazy"${p.coverPos?` style="object-position:${p.coverPos}"`:""}></span>
     <span class="project-title">${title}</span>
   </button>`;
 }).join('');
@@ -857,7 +881,11 @@ function openEvent(i){
   evCur=events[i];
   document.getElementById('ev-title').textContent=evCur.t;
   document.getElementById('ev-meta').textContent=[evCur.when||evCur.date,evCur.place].filter(Boolean).join(' · ');
-  const ed=document.getElementById('ev-desc');ed.replaceChildren(document.createTextNode(evCur.n||""));
+  const ed=document.getElementById('ev-desc');ed.replaceChildren();
+  (evCur.n||"").split(/\[\[(.+?)\|(.+?)\]\]/).forEach((part,k,arr)=>{
+    if(k%3===0){if(part)ed.appendChild(document.createTextNode(part))}
+    else if(k%3===1){const l=document.createElement('a');l.href=arr[k+1];l.textContent=part;l.target="_blank";l.rel="noopener noreferrer";ed.appendChild(l)}
+  });
   if((evCur.artists||[]).length){
     ed.appendChild(document.createTextNode("\n\nWith the musical participation of "));
     evCur.artists.forEach((x,k)=>{
