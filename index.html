@@ -589,17 +589,17 @@ const events=[
   artists:[{label:"Sam and Trevor",href:"https://www.instagram.com/sam.and.trevor/"},{label:"Lou Rose",href:"https://www.instagram.com/lourose.music/"},{label:"Verdelejos",href:"https://www.instagram.com/verdelejos/"},{label:"amomentunfolding",href:"https://www.instagram.com/amomentunfolding/"}],
   media:[
    {type:"photo",src:EV+"headliner.jpg",thumb:EV+"t-headliner.jpg",alt:"End of the Summer Fest poster"},
+   {type:"video",src:VV+"video-01.mp4",poster:EV+"video-01-poster.jpg",thumb:EV+"video-01-poster.jpg",alt:"Video 1"},
+   {type:"video",src:VV+"video-02.mp4",poster:EV+"video-02-poster.jpg",thumb:EV+"video-02-poster.jpg",alt:"Video 2"},
+   {type:"video",src:VV+"video-03.mp4",poster:EV+"video-03-poster.jpg",thumb:EV+"video-03-poster.jpg",alt:"Video 3"},
+   {type:"video",src:VV+"video-04.mp4",poster:EV+"video-04-poster.jpg",thumb:EV+"video-04-poster.jpg",alt:"Video 4"},
+   {type:"video",src:VV+"video-05.mp4",poster:EV+"video-05-poster.jpg",thumb:EV+"video-05-poster.jpg",alt:"Video 5"},
    {type:"photo",src:EV+"photo-01.jpg",thumb:EV+"t-photo-01.jpg",alt:"The courtyard before the festival starts"},
    {type:"photo",src:EV+"photo-02.jpg",thumb:EV+"t-photo-02.jpg",alt:"Setting up the grill"},
    {type:"photo",src:EV+"photo-03.jpg",thumb:EV+"t-photo-03.jpg",alt:"Audience in the courtyard during the first set"},
    {type:"photo",src:EV+"photo-04.jpg",thumb:EV+"t-photo-04.jpg",alt:"Dancing during a live set"},
    {type:"photo",src:EV+"photo-05.jpg",thumb:EV+"t-photo-05.jpg",alt:"The sandbox stage and audience at dusk"},
-   {type:"photo",src:EV+"photo-06.jpg",thumb:EV+"t-photo-06.jpg",alt:"A duo on stage with two acoustic guitars"},
-   {type:"video",src:VV+"video-01.mp4",poster:EV+"video-01-poster.jpg",thumb:EV+"video-01-poster.jpg",alt:"Video 1"},
-   {type:"video",src:VV+"video-02.mp4",poster:EV+"video-02-poster.jpg",thumb:EV+"video-02-poster.jpg",alt:"Video 2"},
-   {type:"video",src:VV+"video-03.mp4",poster:EV+"video-03-poster.jpg",thumb:EV+"video-03-poster.jpg",alt:"Video 3"},
-   {type:"video",src:VV+"video-04.mp4",poster:EV+"video-04-poster.jpg",thumb:EV+"video-04-poster.jpg",alt:"Video 4"},
-   {type:"video",src:VV+"video-05.mp4",poster:EV+"video-05-poster.jpg",thumb:EV+"video-05-poster.jpg",alt:"Video 5"}
+   {type:"photo",src:EV+"photo-06.jpg",thumb:EV+"t-photo-06.jpg",alt:"A duo on stage with two acoustic guitars"}
   ]}
 ];
 const projectGrid=document.getElementById('project-grid');
@@ -620,7 +620,6 @@ projectGrid.innerHTML=projectItems.map((p,i)=>{
   const image=p.kind==="video"?p.poster:p.kind==="event"?p.cover:p.src;
   return `<button class="project-tile" type="button" data-project-index="${i}" data-kind="${p.kind}" data-category="${p.category}" aria-label="Open ${kind}: ${title}" aria-haspopup="dialog">
     <span class="project-thumb"><img src="${image}" alt="" loading="lazy"></span>
-    ${p.kind==="event"&&p.date?`<span class="project-badge">${escapeHTML(p.date)}</span>`:""}
     <span class="project-title">${title}</span>
   </button>`;
 }).join('');
